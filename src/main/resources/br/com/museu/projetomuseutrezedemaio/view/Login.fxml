@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="br.com.museu.projetomuseutrezedemaio.controller.LoginController"
+      alignment="CENTER"
+      spacing="12">
+
+    <padding>
+        <Insets top="25" right="35" bottom="25" left="35"/>
+    </padding>
+
+    <Label text="Museu Treze de Maio"
+           style="-fx-font-size: 22px; -fx-font-weight: bold;"/>
+
+    <Label text="Acesse sua conta"/>
+
+    <TextField fx:id="campoEmail"
+               promptText="E-mail"
+               maxWidth="280"/>
+
+    <PasswordField fx:id="campoSenha"
+                   promptText="Senha"
+                   maxWidth="280"
+                   onAction="#onEntrar"/>
+
+    <HBox alignment="CENTER" spacing="10">
+        <Button text="Entrar" onAction="#onEntrar"/>
+        <Button text="Criar conta" onAction="#onCadastrar"/>
+    </HBox>
+
+</VBox>

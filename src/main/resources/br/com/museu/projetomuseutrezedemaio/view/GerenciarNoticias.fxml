@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="br.com.museu.projetomuseutrezedemaio.controller.GerenciarNoticiasController"
+      spacing="10">
+
+    <padding>
+        <Insets top="20" right="25" bottom="20" left="25"/>
+    </padding>
+
+    <Label text="Gerenciamento de noticias"
+           style="-fx-font-size: 22px; -fx-font-weight: bold;"/>
+
+    <TableView fx:id="tabelaNoticias" prefHeight="220">
+        <columns>
+            <TableColumn fx:id="colId" text="ID" prefWidth="45"/>
+            <TableColumn fx:id="colTitulo" text="Titulo" prefWidth="280"/>
+            <TableColumn fx:id="colSituacao" text="Situacao" prefWidth="120"/>
+            <TableColumn fx:id="colDestaque" text="Destaque" prefWidth="100"/>
+        </columns>
+    </TableView>
+
+    <Label text="Dados da noticia"
+           style="-fx-font-size: 16px; -fx-font-weight: bold;"/>
+
+    <TextField fx:id="txtTitulo"
+               promptText="Titulo"/>
+
+    <TextField fx:id="txtResumo"
+               promptText="Resumo"/>
+
+    <TextArea fx:id="txtTexto"
+              promptText="Texto da noticia"
+              wrapText="true"
+              prefRowCount="5"/>
+
+    <TextField fx:id="txtImagem"
+               promptText="Caminho da imagem de capa (opcional)"/>
+
+    <ComboBox fx:id="cbCategoria"
+              promptText="Selecione uma categoria"
+              maxWidth="300"/>
+
+    <CheckBox fx:id="chkDestaque"
+              text="Marcar como noticia em destaque"/>
+
+    <HBox spacing="10">
+        <Button text="Nova noticia" onAction="#onNova"/>
+        <Button text="Salvar" onAction="#onSalvar"/>
+        <Button text="Publicar" onAction="#onPublicar"/>
+        <Button text="Arquivar" onAction="#onArquivar"/>
+        <Button text="Atualizar destaque" onAction="#onDestaque"/>
+    </HBox>
+
+    <HBox alignment="CENTER_RIGHT">
+        <Button text="Voltar ao menu" onAction="#onVoltar"/>
+    </HBox>
+
+</VBox>

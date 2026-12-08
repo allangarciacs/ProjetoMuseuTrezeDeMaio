@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="br.com.museu.projetomuseutrezedemaio.controller.GerenciarUsuariosController"
+      spacing="10">
+
+    <padding>
+        <Insets top="20" right="25" bottom="20" left="25"/>
+    </padding>
+
+    <Label text="Gerenciamento de usuarios"
+           style="-fx-font-size: 22px; -fx-font-weight: bold;"/>
+
+    <TableView fx:id="tabelaUsuarios" prefHeight="250">
+        <columns>
+            <TableColumn fx:id="colId" text="ID" prefWidth="45"/>
+            <TableColumn fx:id="colNome" text="Nome" prefWidth="180"/>
+            <TableColumn fx:id="colEmail" text="E-mail" prefWidth="230"/>
+            <TableColumn fx:id="colPerfil" text="Perfil" prefWidth="130"/>
+            <TableColumn fx:id="colAtivo" text="Ativo" prefWidth="80"/>
+        </columns>
+    </TableView>
+
+    <Label text="Dados do usuario"
+           style="-fx-font-size: 16px; -fx-font-weight: bold;"/>
+
+    <TextField fx:id="txtNome"
+               promptText="Nome"/>
+
+    <TextField fx:id="txtEmail"
+               promptText="E-mail"/>
+
+    <PasswordField fx:id="txtSenha"
+                   promptText="Senha (obrigatoria para novos usuarios)"/>
+
+    <ComboBox fx:id="cbPerfil"
+              promptText="Selecione o perfil"
+              maxWidth="250"/>
+
+    <CheckBox fx:id="chkAtivo"
+              text="Conta ativa"/>
+
+    <HBox spacing="10">
+        <Button text="Novo usuario" onAction="#onNovo"/>
+        <Button text="Salvar" onAction="#onSalvar"/>
+        <Button text="Ativar/Desativar" onAction="#onAlterarAtivo"/>
+    </HBox>
+
+    <HBox alignment="CENTER_RIGHT">
+        <Button text="Voltar ao menu" onAction="#onVoltar"/>
+    </HBox>
+
+</VBox>

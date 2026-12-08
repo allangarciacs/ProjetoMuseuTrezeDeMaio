@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="br.com.museu.projetomuseutrezedemaio.controller.MenuController"
+      alignment="CENTER"
+      spacing="15">
+
+    <padding>
+        <Insets top="30" right="35" bottom="30" left="35"/>
+    </padding>
+
+    <Label text="Museu Treze de Maio"
+           style="-fx-font-size: 22px; -fx-font-weight: bold;"/>
+
+    <Label fx:id="lblBoasVindas"
+           text="Bem-vindo"/>
+
+    <Label fx:id="lblPerfil"
+           text="Perfil"/>
+
+    <Button text="Visualizar noticias"
+            onAction="#onAbrirFeed"/>
+
+    <Button fx:id="btnGerenciarNoticias"
+            text="Gerenciar noticias"
+            onAction="#onAbrirGerenciamento"
+            visible="false"
+            managed="false"/>
+
+    <Button fx:id="btnGerenciarUsuarios"
+            text="Gerenciar usuarios"
+            onAction="#onAbrirGerenciamentoUsuarios"
+            visible="false"
+            managed="false"/>
+
+    <Button fx:id="btnGerenciarCategorias"
+            text="Gerenciar categorias"
+            onAction="#onAbrirGerenciamentoCategorias"
+            visible="false"
+            managed="false"/>
+
+    <Button text="Sair"
+            onAction="#onSair"/>
+
+</VBox>
