@@ -1,3 +1,4 @@
+CREATE DATABASE IF NOT EXISTS museu_treze_maio;
 
 USE museu_treze_maio;
 
