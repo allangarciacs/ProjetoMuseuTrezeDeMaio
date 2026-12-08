@@ -77,17 +77,7 @@ Esse script cria automaticamente o banco de dados `museu_treze_maio` e suas tres
 
 Nao e necessario criar o banco de dados manualmente antes de executar esse arquivo.
 
-### 2. Inserir as categorias iniciais
-
-No MySQL Workbench, execute o arquivo:
-
-```text
-database/insert_data.sql
-```
-
-Esse script insere as categorias iniciais utilizadas pelo sistema.
-
-### 3. Configurar a conexao com o banco
+### 2. Configurar a conexao com o banco
 
 Na raiz do projeto, copie o arquivo `config.example.properties` e renomeie a copia para:
 
@@ -105,7 +95,7 @@ db.password=SUA_SENHA
 
 Substitua `SUA_SENHA` pela senha do usuario MySQL utilizado.
 
-### 4. Criar o administrador inicial
+### 3. Criar o administrador inicial
 
 Antes de executar o sistema, abra a classe:
 
@@ -116,14 +106,29 @@ security/CriarAdministradorInicial.java
 Execute a classe pelo IntelliJ IDEA e informe:
 
 - Nome do administrador.
-- E-mail.
+- E-mail: `admin@museu.com`.
 - Senha.
+
+**Importante:** utilize exatamente o e-mail `admin@museu.com`, pois o script de dados utiliza esse endereco para associar as noticias de exemplo ao administrador.
 
 A senha sera armazenada no banco utilizando hash BCrypt.
 
 Essa etapa deve ser realizada uma unica vez para criar o primeiro administrador.
 
-## Executar o projeto
+### 4. Inserir os dados iniciais
+
+No MySQL Workbench, execute o arquivo:
+
+```text
+database/insert_data.sql
+```
+
+Esse script insere:
+
+- As cinco categorias iniciais.
+- Tres noticias de exemplo, associadas ao administrador criado anteriormente.
+
+### 5. Executar o projeto
 
 1. Abra o projeto no IntelliJ IDEA.
 2. Aguarde o Maven carregar as dependencias.
