@@ -1,107 +1,37 @@
-# Museu Treze de Maio - Modulo de Noticias
+# Projeto Museu Treze de Maio
 
-## Sobre o projeto
-
-Este projeto foi desenvolvido como trabalho final da disciplina de Laboratorio de Desenvolvimento de Software. O sistema tem como objetivo permitir o gerenciamento e a divulgacao de noticias do Museu Treze de Maio, oferecendo diferentes funcionalidades de acordo com o perfil de acesso de cada usuario.
-
-A aplicacao foi desenvolvida em Java, utilizando JavaFX para a interface grafica e MySQL para o armazenamento dos dados.
-
-## Funcionalidades
-
-- Cadastro e autenticacao de usuarios.
-- Controle de acesso por perfil: Administrador, Editor e Leitor.
-- Gerenciamento de usuarios pelo administrador.
-- Gerenciamento de categorias pelo administrador.
-- Cadastro, edicao, publicacao e arquivamento de noticias.
-- Marcacao de noticias como destaque.
-- Visualizacao de noticias publicadas.
-- Pesquisa por palavras-chave.
-- Filtro de noticias por categoria.
+Sistema desktop desenvolvido em Java para gerenciamento e divulgacao de noticias do Museu Treze de Maio. O sistema permite o cadastro de usuarios, gerenciamento de noticias e categorias, publicacao de conteudos e consulta ao feed de noticias.
+Desenvolvido como trabalho academico da disciplina de Laboratorio de Desenvolvimento de Software.
 
 ## Tecnologias utilizadas
 
 - Java 21
 - JavaFX 21
+- Maven
 - MySQL 8
 - JDBC
-- Maven
-- BCrypt para armazenamento seguro de senhas.
+- BCrypt (hash de senhas)
+- IntelliJ IDEA
 
-## Requisitos para execucao
+## Funcionalidades
 
-Antes de executar o projeto, e necessario ter instalado:
+### Administrador
+- Gerenciar usuarios.
+- Cadastrar, editar e desativar usuarios.
+- Gerenciar categorias.
 
-- JDK 21 ou superior.
-- MySQL Server 8 ou superior.
-- IntelliJ IDEA ou outra IDE compativel com projetos Maven.
+### Editor
+- Criar e editar noticias.
+- Publicar e arquivar noticias.
+- Marcar noticias como destaque.
 
-O MySQL Workbench e recomendado para facilitar a execucao dos scripts SQL.
+### Leitor
+- Realizar cadastro e login.
+- Visualizar noticias publicadas.
+- Pesquisar noticias por palavras-chave.
+- Filtrar noticias por categoria.
 
-## Preparacao do banco de dados
-
-### 1. Criar o banco
-
-Abra o MySQL Workbench e execute:
-
-```sql
-CREATE DATABASE museu_treze_maio;
-```
-
-### 2. Criar as tabelas
-
-Na pasta `database` do projeto, abra o arquivo `create_tables.sql` e execute todo o seu conteudo.
-
-Esse script cria as tabelas `usuario`, `categoria` e `noticia`, incluindo suas chaves primarias e estrangeiras.
-
-### 3. Inserir as categorias iniciais
-
-Abra e execute o arquivo `database/insert_data.sql`.
-
-Ele insere as categorias iniciais utilizadas pelo sistema.
-
-### 4. Configurar a conexao com o banco
-
-Na raiz do projeto, localize o arquivo `config.example.properties`.
-
-Crie uma copia desse arquivo e renomeie para:
-
-`config.properties`
-
-Edite o arquivo com as credenciais do MySQL instalado na maquina:
-
-```properties
-db.url=jdbc:mysql://localhost:3306/museu_treze_maio?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC
-db.user=root
-db.password=SUA_SENHA
-```
-
-Substitua `SUA_SENHA` pela senha configurada para o usuario do MySQL.
-
-## Criacao do administrador inicial
-
-Apos preparar o banco e configurar a conexao, execute a classe:
-
-`CriarAdministradorInicial.java`
-
-Ela esta localizada no pacote `security`.
-
-Informe o nome, e-mail e senha solicitados no console. O usuario sera cadastrado com o perfil `ADMINISTRADOR`.
-
-A senha sera armazenada utilizando hash BCrypt.
-
-Essa etapa deve ser realizada apenas uma vez para cada banco de dados.
-
-## Execucao do projeto
-
-1. Abra a pasta do projeto no IntelliJ IDEA.
-2. Aguarde o Maven carregar e baixar as dependencias.
-3. Confira se o MySQL Server esta em execucao.
-4. Verifique se o arquivo `config.properties` esta configurado corretamente.
-5. Execute a classe `Main.java`.
-
-A tela de login sera apresentada. Utilize o e-mail e a senha do administrador criado anteriormente para acessar o sistema.
-
-## Estrutura do projeto
+## Organizacao do projeto
 
 ```text
 ProjetoMuseuTrezeDeMaio/
@@ -120,20 +50,99 @@ ProjetoMuseuTrezeDeMaio/
 │       │       ├── Main.java
 │       │       └── module-info.java
 │       └── resources/
-│           └── br/com/museu/projetomuseutrezedemaio/
-│               └── view/
-├── .mvn/
+│           └── br/com/museu/projetomuseutrezedemaio/view/
 ├── config.example.properties
-├── mvnw
-├── mvnw.cmd
 ├── pom.xml
 └── README.md
 ```
 
-## Observacoes
+## Requisitos para execucao
 
-- O banco de dados deve estar em execucao para que o sistema funcione.
-- Cada usuario possui permissoes de acordo com seu perfil.
-- O cadastro publico cria usuarios com o perfil Leitor.
-- Os perfis Administrador e Editor podem ser atribuidos pelo administrador.
-- As senhas sao armazenadas em formato hash, utilizando BCrypt.
+- JDK 21 instalado.
+- MySQL Server instalado e em execucao.
+- IntelliJ IDEA ou outra IDE compativel com Maven.
+
+## Preparacao do banco de dados
+
+### 1. Criar o banco e as tabelas
+
+Abra o MySQL Workbench e execute o arquivo:
+
+```text
+database/create_tables.sql
+```
+
+Esse script cria o banco de dados `museu_treze_maio` e suas tabelas.
+
+### 2. Configurar a conexao
+
+Na raiz do projeto, copie o arquivo `config.example.properties` e renomeie a copia para:
+
+```text
+config.properties
+```
+
+Configure os dados de acesso ao MySQL:
+
+```properties
+db.url=jdbc:mysql://localhost:3306/museu_treze_maio?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC
+db.user=root
+db.password=SUA_SENHA
+```
+
+Substitua `SUA_SENHA` pela senha do usuario MySQL utilizado.
+
+### 3. Criar o administrador inicial
+
+Antes de executar o sistema, abra a classe:
+
+```text
+security/CriarAdministradorInicial.java
+```
+
+Execute a classe pelo IntelliJ e informe:
+
+- Nome do administrador.
+- E-mail.
+- Senha.
+
+A senha sera armazenada no banco utilizando hash BCrypt.
+
+Essa etapa deve ser realizada uma unica vez para criar o primeiro administrador.
+
+### 4. Inserir dados iniciais
+
+No MySQL Workbench, execute:
+
+```text
+database/insert_data.sql
+```
+
+Esse script insere as categorias e as noticias de exemplo utilizadas para demonstracao do sistema.
+
+As noticias devem utilizar o ID do administrador criado na etapa anterior como autor.
+
+## Executar o projeto
+
+1. Abra o projeto no IntelliJ IDEA.
+2. Aguarde o Maven carregar as dependencias.
+3. Confira se o MySQL Server esta em execucao.
+4. Verifique se o arquivo `config.properties` esta configurado corretamente.
+5. Execute a classe `Main.java`.
+
+A tela de login sera apresentada.
+
+## Seguranca
+
+- As senhas dos usuarios sao armazenadas utilizando BCrypt.
+- O acesso ao banco de dados utiliza JDBC e PreparedStatement.
+- As credenciais de conexao ficam em arquivo externo ao codigo-fonte.
+- O sistema possui controle de acesso conforme o perfil do usuario.
+
+## Banco de dados
+
+O banco de dados possui tres tabelas principais:
+
+- **usuario:** armazena os dados dos usuarios, seus perfis e status.
+- **categoria:** armazena as categorias das noticias.
+- **noticia:** armazena os conteudos publicados, seus autores, categorias e situacoes.
