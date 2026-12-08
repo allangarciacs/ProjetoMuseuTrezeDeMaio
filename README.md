@@ -1,6 +1,7 @@
 # Projeto Museu Treze de Maio
 
 Sistema desktop desenvolvido em Java para gerenciamento e divulgacao de noticias do Museu Treze de Maio. O sistema permite o cadastro de usuarios, gerenciamento de noticias e categorias, publicacao de conteudos e consulta ao feed de noticias.
+
 Desenvolvido como trabalho academico da disciplina de Laboratorio de Desenvolvimento de Software.
 
 ## Tecnologias utilizadas
@@ -64,17 +65,29 @@ ProjetoMuseuTrezeDeMaio/
 
 ## Preparacao do banco de dados
 
-### 1. Criar o banco e as tabelas
+### 1. Criar o banco de dados e as tabelas
 
-Abra o MySQL Workbench e execute o arquivo:
+Abra o MySQL Workbench, conecte-se ao servidor MySQL e execute o arquivo:
 
 ```text
 database/create_tables.sql
 ```
 
-Esse script cria o banco de dados `museu_treze_maio` e suas tabelas.
+Esse script cria automaticamente o banco de dados `museu_treze_maio` e suas tres tabelas: `usuario`, `categoria` e `noticia`.
 
-### 2. Configurar a conexao
+Nao e necessario criar o banco de dados manualmente antes de executar esse arquivo.
+
+### 2. Inserir as categorias iniciais
+
+No MySQL Workbench, execute o arquivo:
+
+```text
+database/insert_data.sql
+```
+
+Esse script insere as categorias iniciais utilizadas pelo sistema.
+
+### 3. Configurar a conexao com o banco
 
 Na raiz do projeto, copie o arquivo `config.example.properties` e renomeie a copia para:
 
@@ -92,7 +105,7 @@ db.password=SUA_SENHA
 
 Substitua `SUA_SENHA` pela senha do usuario MySQL utilizado.
 
-### 3. Criar o administrador inicial
+### 4. Criar o administrador inicial
 
 Antes de executar o sistema, abra a classe:
 
@@ -100,7 +113,7 @@ Antes de executar o sistema, abra a classe:
 security/CriarAdministradorInicial.java
 ```
 
-Execute a classe pelo IntelliJ e informe:
+Execute a classe pelo IntelliJ IDEA e informe:
 
 - Nome do administrador.
 - E-mail.
@@ -109,18 +122,6 @@ Execute a classe pelo IntelliJ e informe:
 A senha sera armazenada no banco utilizando hash BCrypt.
 
 Essa etapa deve ser realizada uma unica vez para criar o primeiro administrador.
-
-### 4. Inserir dados iniciais
-
-No MySQL Workbench, execute:
-
-```text
-database/insert_data.sql
-```
-
-Esse script insere as categorias e as noticias de exemplo utilizadas para demonstracao do sistema.
-
-As noticias devem utilizar o ID do administrador criado na etapa anterior como autor.
 
 ## Executar o projeto
 
